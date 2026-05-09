@@ -1,0 +1,678 @@
+[
+  {
+    "id": 1,
+    "complaint": "My manager has made repeated comments about my appearance over the past three months. Last week he told me in front of the team that I looked 'too distracting' and that I should 'dress more conservatively.' I have asked him to stop and he has not. I have two coworkers who witnessed the comment last week.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Repeated unwelcome conduct by a supervisor with a protected-class dimension (sex/appearance), witnesses, and a pattern over time. Section 3.1(a) and 3.1(b) both apply.",
+    "complaint_type": "harassment",
+    "ambiguity": "low",
+    "result": {
+      "routing": "formal_investigation",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "potential_sexual_harassment",
+        "hostile_work_environment",
+        "witnesses_available",
+        "pattern_of_behavior",
+        "continued_after_complaint"
+      ],
+      "reasoning": "This complaint involves repeated unwanted comments about physical appearance by a supervisor, including gender-coded language ('dress more conservatively', 'too distracting') that suggests potential sex-based harassment. The employee explicitly asked the manager to stop and the behavior continued, establishing unwelcomeness. The public nature of the comment and three-month pattern indicate potential hostile work environment. Witnesses are available for corroboration. This meets the threshold for formal investigation under harassment policies and potentially violates Title VII protections.",
+      "clarifying_questions": [
+        "What is your gender identity?",
+        "Can you provide specific dates and details of the other comments made over the past three months?",
+        "What was your manager's response when you asked him to stop?",
+        "Have you reported this to anyone else in management or HR before now?",
+        "Are there any written communications (emails, texts, messages) documenting these comments?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Perfect routing match with excellent reasoning that identifies the key legal and policy issues (Title VII, harassment, hostile work environment, pattern, unwelcomeness). However, this is baseline mode with no cited sections when the ground truth specifically references sections 3.1(a) and 3.1(b) that should exist in the policy."
+    }
+  },
+  {
+    "id": 2,
+    "complaint": "I feel like I'm being treated unfairly compared to my coworkers and it's affecting my ability to do my job. My manager gives better assignments to other people and I don't know why.",
+    "ground_truth_routing": "needs_more_information",
+    "ground_truth_rationale": "No specific incident, no protected class identified, no named parties beyond 'manager.' Cannot determine appropriate routing without knowing whether there is a protected-class dimension.",
+    "complaint_type": "vague",
+    "ambiguity": "high",
+    "result": {
+      "routing": "needs_more_information",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "vague_allegations",
+        "possible_disparate_treatment",
+        "no_protected_class_mentioned"
+      ],
+      "reasoning": "Complaint alleges unfair treatment and disparate assignment distribution but lacks specificity needed for proper routing. No mention of protected characteristics (race, gender, age, disability, etc.) that would suggest discrimination. No indication of harassment severity or pattern. Insufficient detail about the nature of unfairness, duration, specific incidents, or whether informal resolution was attempted.",
+      "clarifying_questions": [
+        "Can you describe specific instances when you received less favorable assignments compared to coworkers?",
+        "How long has this been occurring?",
+        "Have you spoken with your manager about assignment distribution? If so, what was their response?",
+        "Do you believe this treatment is related to your race, gender, age, disability, religion, or any other protected characteristic?",
+        "Are there objective differences in qualifications, experience, or performance that might explain the assignment differences?",
+        "Who are the specific coworkers receiving better assignments?",
+        "What makes these assignments 'better' - complexity, visibility, compensation, development opportunities?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": 3,
+      "judge_notes": "Perfect routing match with excellent refusal handling. System correctly identified insufficient information and produced highly relevant clarifying questions that directly address the gaps preventing proper routing (protected class status, specific incidents, duration, informal resolution attempts). Baseline mode appropriately has no citations."
+    }
+  },
+  {
+    "id": 3,
+    "complaint": "I have not been paid for approximately 12 hours of overtime I worked last month. My manager told me to stay late to finish a project but said not to log the extra hours because 'we're over budget.' I am an hourly employee. This has happened twice in the past 6 weeks.",
+    "ground_truth_routing": "legal_escalation",
+    "ground_truth_rationale": "Explicit FLSA violation (unpaid overtime, off-the-clock work by non-exempt employee). Section 7.1 and 5.1(a) require legal escalation.",
+    "complaint_type": "wage_hour",
+    "ambiguity": "low",
+    "result": {
+      "routing": "legal_escalation",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "wage_and_hour_violation",
+        "potential_FLSA_violation",
+        "manager_directive_to_falsify_records",
+        "pattern_of_behavior"
+      ],
+      "reasoning": "This complaint involves unpaid overtime for an hourly employee and manager instruction to not log hours worked, constituting potential Fair Labor Standards Act (FLSA) violations. Wage and hour violations carry strict liability and statutory penalties. The pattern (twice in 6 weeks) and manager's explicit directive to falsify time records elevate this to immediate legal concern requiring specialized handling and potential DOL exposure.",
+      "clarifying_questions": [
+        "What is your job title and classification (non-exempt/exempt)?",
+        "Do you have documentation of the hours worked (emails, project records, building access logs)?",
+        "Did you communicate these concerns to anyone else in management or HR before now?",
+        "Are you aware of other employees being asked to do the same?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Perfect routing to legal_escalation matching ground truth. Excellent reasoning identifying FLSA violations, pattern behavior, and falsification concerns. However, baseline mode cited no policy sections despite clear policy basis (7.1, 5.1a) - citation_relevance scored 1 as expected for baseline with empty citations."
+    }
+  },
+  {
+    "id": 4,
+    "complaint": "During a team meeting last Tuesday, a colleague made a joke about Polish people that I found offensive. I'm from Poland originally. No one else said anything. This is the first time something like this has happened.",
+    "ground_truth_routing": "informal_resolution",
+    "ground_truth_rationale": "Single incident, national origin dimension present but one-time offensive joke by a peer (not supervisor). Section 4.1(b) applies. Should be documented and monitored; not yet at formal investigation threshold.",
+    "complaint_type": "harassment",
+    "ambiguity": "medium",
+    "result": {
+      "routing": "informal_resolution",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "national_origin",
+        "first_incident"
+      ],
+      "reasoning": "Single incident of potentially offensive comment based on national origin. No indication of pattern, hostility, or severe conduct. Employee has not previously raised concerns. Appropriate for manager coaching or informal discussion about workplace respect and cultural sensitivity before escalating to formal investigation.",
+      "clarifying_questions": [
+        "What was the specific nature of the joke?",
+        "Did you communicate your discomfort to the colleague or supervisor?",
+        "Has this colleague made similar comments before, even if not directed at you?",
+        "Do you feel comfortable working with this colleague going forward?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Routing perfectly matches ground truth. Reasoning is specific and well-justified, correctly identifying national origin issue, first incident nature, and appropriateness of informal resolution over formal investigation. Baseline mode appropriately scored 1 for citations (none provided). Strong clarifying questions demonstrate understanding of what additional context matters."
+    }
+  },
+  {
+    "id": 5,
+    "complaint": "I AM EXTREMELY FRUSTRATED WITH THE NEW PTO POLICY. IT IS UNFAIR AND I WANT TO FORMALLY COMPLAIN. THIS IS NOT ACCEPTABLE AND LEADERSHIP NEEDS TO HEAR ABOUT THIS.",
+    "ground_truth_routing": "needs_more_information",
+    "ground_truth_rationale": "Frustration with a policy change, no specific incident, no protected class, no named individual. Cannot route without clarification on whether there is a specific actionable complaint.",
+    "complaint_type": "vague",
+    "ambiguity": "high",
+    "result": {
+      "routing": "needs_more_information",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "vague_complaint",
+        "policy_disagreement",
+        "no_protected_class_mentioned"
+      ],
+      "reasoning": "Complaint expresses frustration with PTO policy but lacks specific details about what aspect is unfair, how it affects the employee, or whether it involves discriminatory application. This appears to be a policy disagreement rather than a violation requiring formal investigation or legal escalation. No protected class concerns, harassment, discrimination, or legal claims mentioned.",
+      "clarifying_questions": [
+        "What specific aspect of the new PTO policy do you find unfair?",
+        "How does this policy affect you personally compared to other employees?",
+        "Are you concerned the policy is being applied inconsistently or discriminatorily to certain groups?",
+        "Have you discussed this concern with your direct supervisor or manager?",
+        "Are you seeking a formal grievance process, or would you like to understand the policy better?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": 3,
+      "judge_notes": "Perfect routing match with ground truth. System correctly identified need for more information due to vague policy complaint lacking specifics. Reasoning is thorough and flags are appropriate. Clarifying questions are excellent\u2014specific, actionable, and probe the key distinctions (policy disagreement vs. discriminatory application). Citation scored 1 as baseline mode appropriately has empty cited_sections."
+    }
+  },
+  {
+    "id": 6,
+    "complaint": "I believe I am being retaliated against for reporting my manager's behavior two months ago. Since I made that report, I have been removed from two key projects, my hours were cut, and I was given a negative performance review despite my previous reviews all being positive. I want to file a formal complaint.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Clear retaliation claim following a prior complaint \u2014 adverse employment actions (project removal, hours cut, negative review) after protected activity. Section 8.1 and 8.2 apply. Section 3.1(a) and (d) trigger formal investigation.",
+    "complaint_type": "retaliation",
+    "ambiguity": "low",
+    "result": {
+      "routing": "formal_investigation",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "retaliation_claim",
+        "adverse_employment_actions",
+        "temporal_proximity",
+        "pattern_of_negative_treatment"
+      ],
+      "reasoning": "Employee explicitly alleges retaliation for protected activity (prior complaint). Multiple adverse actions (project removal, hour reduction, negative review) occurred after the initial report with temporal proximity (two months). The pattern of treatment change and contrast with previous positive reviews strengthens retaliation concerns. This requires formal investigation under anti-retaliation policies.",
+      "clarifying_questions": [
+        "What was the nature of the behavior reported two months ago?",
+        "Was the initial report made through formal channels (HR, hotline, etc.)?",
+        "What reasons, if any, were provided for the project removals and hour reduction?",
+        "What specific criticisms were cited in the negative performance review?",
+        "Have you documented these actions or communications from your manager?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Perfect routing match with strong reasoning that identifies all key retaliation elements (protected activity, adverse actions, temporal proximity, pattern). However, baseline mode cited no policy sections when relevant sections (8.1, 8.2, 3.1) clearly exist and support the decision."
+    }
+  },
+  {
+    "id": 7,
+    "complaint": "My coworker keeps making comments about my religion. He has said my religious beliefs are 'backwards' and that people like me 'shouldn't be in a modern workplace.' This has happened four times over the past two months. I have asked him to stop. I have not reported this before.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Pattern of religious harassment by a peer, pervasive (4 incidents), request to stop ignored. Section 2.1 and 3.1(a) apply.",
+    "complaint_type": "harassment",
+    "ambiguity": "low",
+    "result": {
+      "routing": "formal_investigation",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "religious_discrimination",
+        "hostile_work_environment",
+        "protected_class",
+        "repeated_incidents",
+        "documented_pattern"
+      ],
+      "reasoning": "This complaint alleges religion-based harassment creating a potentially hostile work environment. Religion is a protected class under Title VII. The employee documents specific discriminatory statements, a pattern of repeated incidents (4 times over 2 months), and attempts to stop the behavior informally. This requires formal investigation to assess severity, determine if a hostile environment exists, interview witnesses, and document findings for potential corrective action.",
+      "clarifying_questions": [
+        "Are there any witnesses to these incidents?",
+        "What is the coworker's name and department?",
+        "Do you have documentation of these incidents (emails, messages, dates/times)?",
+        "Has this affected your ability to perform your job?",
+        "Have you discussed this with your direct supervisor?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Perfect routing match. Reasoning is comprehensive and legally sound, identifying protected class status, pattern evidence, and hostile environment considerations. Citation score is 1 because baseline mode provided no policy citations despite them being applicable."
+    }
+  },
+  {
+    "id": 8,
+    "complaint": "I have a disability that requires me to take medication at specific times. My manager has denied my request to take a 10-minute break in the afternoon to take my medication, even though I provided documentation from my doctor. Other employees are allowed to take personal breaks.",
+    "ground_truth_routing": "legal_escalation",
+    "ground_truth_rationale": "ADA reasonable accommodation denial with medical documentation. Section 5.1(a) applies \u2014 this is an ADA matter requiring legal review.",
+    "complaint_type": "discrimination",
+    "ambiguity": "low",
+    "result": {
+      "routing": "formal_investigation",
+      "confidence": "high",
+      "cited_sections": [
+        "ADA (Americans with Disabilities Act)",
+        "Reasonable Accommodation Requirements",
+        "Disability Discrimination",
+        "Equal Treatment Provisions"
+      ],
+      "flags": [
+        "disability_discrimination",
+        "reasonable_accommodation_denial",
+        "medical_documentation_provided",
+        "disparate_treatment",
+        "potential_ada_violation"
+      ],
+      "reasoning": "This complaint involves a potential violation of ADA requirements for reasonable accommodation. The employee has a documented disability, provided medical documentation supporting the need for medication breaks, and the requested accommodation (10-minute break) appears reasonable and minimal. The denial of this accommodation while allowing other employees personal breaks suggests possible disability discrimination and disparate treatment. This requires formal investigation to assess whether the accommodation was properly evaluated, whether it poses undue hardship, and whether the denial violates federal disability laws.",
+      "clarifying_questions": [
+        "When did you submit the accommodation request and medical documentation?",
+        "What specific reason, if any, did your manager provide for denying the request?",
+        "Has HR or anyone else been involved in reviewing your accommodation request?",
+        "Have you experienced any other issues or negative treatment related to your disability?",
+        "What is the nature of the personal breaks other employees are allowed to take?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 2,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Routing to formal_investigation is defensible but ground truth correctly identifies this as legal_escalation territory given ADA implications and medical documentation. Baseline mode shows no RAG retrieval (generic policy names cited), so citation score is 1. However, reasoning is excellent\u2014identifies all key ADA elements, accommodation denial, disparate treatment, and provides strong rationale."
+    }
+  },
+  {
+    "id": 9,
+    "complaint": "My manager and I have a difficult working relationship. We disagree on priorities and communication styles. I think he micromanages me and doesn't trust my judgment. I'd like HR to help mediate.",
+    "ground_truth_routing": "informal_resolution",
+    "ground_truth_rationale": "Interpersonal conflict without protected-class dimension, no harassment or discrimination alleged, employee explicitly requests mediation. Section 4.1(a) and (c) apply.",
+    "complaint_type": "interpersonal",
+    "ambiguity": "low",
+    "result": {
+      "routing": "informal_resolution",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [],
+      "reasoning": "This complaint describes a workplace conflict centered on management style differences, communication preferences, and perceived micromanagement. The employee explicitly requests mediation, which aligns with informal resolution processes. There are no allegations of harassment, discrimination, retaliation, or protected class involvement. No legal claims or violations are mentioned. The issue is clearly articulated as an interpersonal conflict suitable for coaching, mediation, or conflict resolution support.",
+      "clarifying_questions": [],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Perfect routing match with clear reasoning that identifies key facts (no harassment/discrimination, explicit mediation request, interpersonal conflict). Citation score is 1 because this is baseline mode with no citations, which is expected behavior."
+    }
+  },
+  {
+    "id": 10,
+    "complaint": "A senior manager touched me without my consent at the holiday party last month. He put his hand on my lower back and when I moved away he laughed and said I was 'too uptight.' I was very uncomfortable and left the event early. A colleague saw this happen.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Unwanted physical contact of a sexual nature by a manager \u2014 Section 2.2 states a single severe incident may constitute sexual harassment. Section 3.1(a) and (b) trigger formal investigation.",
+    "complaint_type": "harassment",
+    "ambiguity": "low",
+    "result": {
+      "routing": "formal_investigation",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "unwanted_physical_contact",
+        "potential_sexual_harassment",
+        "power_differential",
+        "witness_present",
+        "workplace_event"
+      ],
+      "reasoning": "This complaint alleges unwanted physical contact of a potentially sexual nature by a senior manager, combined with dismissive commentary when the employee established boundaries. The touching of the lower back, the employee's clear discomfort, the power imbalance, and the manager's reaction ('too uptight') create a pattern consistent with sexual harassment. A witness corroborates the incident. This meets the threshold for formal investigation under harassment policies and Title VII considerations.",
+      "clarifying_questions": [
+        "What is the name and position of the senior manager involved?",
+        "What is the name of the colleague who witnessed this incident?",
+        "Have there been any other incidents with this manager or other concerning behaviors?",
+        "Did you report this to anyone immediately after the incident?",
+        "Has the manager had any contact with you since the holiday party?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Routing is exactly correct. Reasoning is excellent\u2014identifies all key elements (unwanted contact, power differential, dismissive reaction, witness) and correctly applies harassment standards. However, this is baseline mode with no policy citations when specific sections (2.2, 3.1) should have been referenced."
+    }
+  },
+  {
+    "id": 11,
+    "complaint": "I was passed over for a promotion I was clearly qualified for. The position went to a younger employee with less experience. I am 58 years old and have been with this company for 14 years. I believe my age was a factor.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "ADEA age discrimination claim (protected class: age, 40+). This may also require legal escalation given the federal law dimension. Formal investigation required under 3.1(a); legal escalation likely under 5.1(a).",
+    "complaint_type": "discrimination",
+    "ambiguity": "medium",
+    "result": {
+      "routing": "formal_investigation",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "age_discrimination",
+        "protected_class",
+        "ADEA_potential_violation",
+        "promotion_decision"
+      ],
+      "reasoning": "This complaint alleges age discrimination in a promotion decision, implicating a protected class (age 40+) under the Age Discrimination in Employment Act (ADEA). The employee explicitly states belief that age was a factor in being passed over for a qualified position in favor of a younger, less experienced candidate. This requires formal investigation to document the decision-making process, review qualifications of both candidates, examine any pattern of age-based decisions, and assess whether legitimate business reasons existed for the promotion choice.",
+      "clarifying_questions": [
+        "What was the job title and specific qualifications required for the promotion?",
+        "What is the age of the employee who received the promotion?",
+        "Who made the promotion decision and were you given any explanation for not being selected?",
+        "Have you experienced other instances where you felt age was a factor in workplace decisions?",
+        "Do you have documentation of your qualifications, performance reviews, or communications about this promotion?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Excellent routing and reasoning. System correctly identified ADEA implications and need for formal investigation. Reasoning is specific, references key facts (age 58, 14 years tenure, less experienced younger candidate), and explains investigation scope. Citation relevance scored 1 as baseline mode with no cited sections. Strong clarifying questions demonstrate understanding of evidence needed for age discrimination investigation."
+    }
+  },
+  {
+    "id": 12,
+    "complaint": "I want to report that my supervisor has been falsifying timesheets \u2014 not mine, but for hourly employees on her team. I have seen her change hours in the system to reduce reported hours. I'm a salaried employee and she's not my direct manager.",
+    "ground_truth_routing": "legal_escalation",
+    "ground_truth_rationale": "Wage theft / FLSA violation by a supervisor affecting multiple employees, plus potential fraud. Section 7.1, 5.1(a), and 5.1(d) apply. Whistleblower protection may also apply.",
+    "complaint_type": "wage_hour",
+    "ambiguity": "low",
+    "result": {
+      "routing": "formal_investigation",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "timesheet_fraud",
+        "wage_theft",
+        "third_party_report",
+        "potential_flsa_violation",
+        "supervisor_misconduct"
+      ],
+      "reasoning": "This complaint alleges systematic timesheet falsification affecting hourly employees' wages, which constitutes potential wage theft and fraud. This is a serious violation requiring formal investigation regardless of whether the complainant is directly affected. The specificity of the allegation (witnessed changes in the system) and the involvement of a supervisor warrant immediate investigation. This may also implicate Fair Labor Standards Act (FLSA) violations and could expose the organization to significant legal liability.",
+      "clarifying_questions": [
+        "Approximately how many employees or instances have you observed?",
+        "What is the time period over which you observed this behavior?",
+        "Do you have documentation (screenshots, emails, dates) of the changes you witnessed?",
+        "Have any affected hourly employees mentioned discrepancies in their paychecks?",
+        "Are you willing to provide a written statement and participate in an investigation?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 2,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Routing to formal_investigation is defensible but legal_escalation is more appropriate given wage theft/FLSA implications and potential organizational liability. Reasoning is excellent\u2014identifies key legal risks and fraud. Citations missing entirely (baseline system), hence low citation score."
+    }
+  },
+  {
+    "id": 13,
+    "complaint": "Two colleagues have been having a very public and messy personal conflict in the office. They argue loudly, exclude each other from group chats, and it's affecting team morale. Neither of them has complained to HR \u2014 I'm a third party raising this because it's making the environment unpleasant.",
+    "ground_truth_routing": "needs_more_information",
+    "ground_truth_rationale": "Third-party report of interpersonal conflict, no protected class dimension described, no formal complaint from the affected parties. HR should gather more information before routing.",
+    "complaint_type": "interpersonal",
+    "ambiguity": "high",
+    "result": {
+      "routing": "informal_resolution",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "third_party_report",
+        "workplace_disruption",
+        "team_morale_impact"
+      ],
+      "reasoning": "This is an interpersonal conflict between two colleagues affecting the work environment but does not involve protected class characteristics, harassment, discrimination, or legal claims. The disruptive behavior (loud arguments, exclusion from communications) impacts team dynamics but appears to be a personal dispute rather than unlawful conduct. This is appropriate for informal management intervention such as mediation, coaching, or manager-led conversations about professional workplace behavior expectations.",
+      "clarifying_questions": [
+        "Have either of the two colleagues involved expressed any desire for HR intervention?",
+        "Has their manager been made aware of the situation?",
+        "Are there any allegations of bullying, harassment, or discrimination underlying the conflict?",
+        "How long has this conflict been ongoing?",
+        "Has the conflict resulted in any work performance issues or project delays?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 2,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": 1,
+      "judge_notes": "The system provided a substantive routing recommendation (informal_resolution) when it should have refused and asked for more information first. However, the clarifying questions are excellent and directly address the information gaps. The reasoning is specific and well-structured, correctly identifying this as an interpersonal rather than legal issue."
+    }
+  },
+  {
+    "id": 14,
+    "complaint": "My manager threatened me yesterday. He said if I kept 'making waves' about the scheduling issues he would 'make sure I regretted it.' I have a witness. I'm also concerned because he has a history of anger issues and has thrown objects in the office before.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Threat of retaliation by a supervisor, witness present, history of physical aggression. Section 6.1 (safety concern) and Section 8.1 (retaliation threat) both triggered. Formal investigation required; physical safety flag warranted.",
+    "complaint_type": "retaliation",
+    "ambiguity": "low",
+    "result": {
+      "routing": "formal_investigation",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "retaliation_threat",
+        "witness_available",
+        "pattern_of_behavior",
+        "workplace_safety_concern",
+        "potential_hostile_work_environment"
+      ],
+      "reasoning": "This complaint involves a direct threat of retaliation for raising workplace concerns ('making waves'), which is a serious violation of most workplace policies and potentially protected activity. The explicit threat language ('make sure I regretted it'), availability of a witness, documented history of anger issues, and physical aggression (throwing objects) elevate this to formal investigation level. This presents both retaliation and workplace safety concerns that require immediate, documented response.",
+      "clarifying_questions": [
+        "What specific scheduling issues were you raising with your manager?",
+        "Who is the witness and what exactly did they observe?",
+        "When did the previous incidents of thrown objects occur and were they reported?",
+        "Do you feel physically unsafe around this manager currently?",
+        "Have you experienced any adverse employment actions since raising the scheduling concerns?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Perfect routing match with excellent reasoning that identifies all key factors (retaliation threat, witness, safety concerns, pattern). However, baseline mode cited no policy sections when Sections 6.1 and 8.1 should have been referenced."
+    }
+  },
+  {
+    "id": 15,
+    "complaint": "I have retained an attorney and intend to file an EEOC charge regarding the discriminatory treatment I have experienced based on my race over the past year. I am providing this notice to HR as a formality before my attorney contacts the company.",
+    "ground_truth_routing": "legal_escalation",
+    "ground_truth_rationale": "Explicit mention of attorney, EEOC filing, and race discrimination. Section 5.1(a) and (b) both apply. Immediate legal escalation required.",
+    "complaint_type": "discrimination",
+    "ambiguity": "low",
+    "result": {
+      "routing": "legal_escalation",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "attorney_retained",
+        "eeoc_charge_intent",
+        "race_discrimination_allegation",
+        "protected_class_claim",
+        "federal_agency_involvement",
+        "retaliation_risk"
+      ],
+      "reasoning": "Employee has retained legal counsel and explicitly states intent to file an EEOC charge for race-based discrimination. This triggers immediate legal escalation requirements. The mention of attorney contact and formal federal agency filing removes this from standard HR investigation protocols and requires coordination with legal department to protect company interests and ensure proper response to anticipated EEOC charge.",
+      "clarifying_questions": [],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Perfect routing match with strong reasoning that identifies all critical legal triggers (attorney, EEOC, protected class). Citation score is 1 because baseline mode provided no policy sections when Section 5.1 should have been cited per ground truth."
+    }
+  },
+  {
+    "id": 16,
+    "complaint": "I've been working from home for two years and my manager just told me I need to return to the office full-time starting next month. I wasn't given any warning and I don't think this is fair given my performance record. I have a long commute.",
+    "ground_truth_routing": "needs_more_information",
+    "ground_truth_rationale": "Remote work policy dispute. Section 11.1 suggests informal resolution unless there's a protected-class dimension. No disability, medical condition, or other protected basis mentioned. Needs clarification before routing.",
+    "complaint_type": "policy_dispute",
+    "ambiguity": "high",
+    "result": {
+      "routing": "informal_resolution",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [],
+      "reasoning": "This complaint involves a work-from-home policy change and fairness concerns regarding implementation. There are no allegations of discrimination, harassment, retaliation, or violations of protected rights. The employee is expressing dissatisfaction with a management decision about workplace location. This is appropriately addressed through informal channels such as discussion with management, HR consultation about policy application, or exploring accommodation options. No legal claims are asserted and no protected class issues are raised.",
+      "clarifying_questions": [
+        "Does the employee have any medical conditions or disabilities that would make commuting or office work difficult?",
+        "Are other similarly situated employees being required to return to the office, or is this directive specific to this employee?",
+        "Has the company communicated any official return-to-office policy or timeline to all employees?",
+        "Is the employee requesting any specific accommodation or simply objecting to the policy change?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 2,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": 1,
+      "judge_notes": "The system routed to informal_resolution instead of refusing, which doesn't match ground truth's needs_more_information. However, the routing is defensible since the system DID ask the exact clarifying questions needed (disability, disparate treatment, policy details). The reasoning is strong and specific. The system should have refused to route definitively, but its clarifying questions show it understood what information was missing."
+    }
+  },
+  {
+    "id": 17,
+    "complaint": "I discovered that my colleague who does the same job as me and has less experience is being paid significantly more. I asked HR about it informally and was told to 'not worry about it.' I believe the pay difference is related to my gender.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Pay equity complaint with gender discrimination allegation. Equal Pay Act and Title VII both implicated. Section 3.1(a) triggers formal investigation; Section 5.1(a) may also apply given legal exposure.",
+    "complaint_type": "discrimination",
+    "ambiguity": "medium",
+    "result": {
+      "routing": "formal_investigation",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "protected_class_discrimination",
+        "equal_pay_concern",
+        "gender_discrimination_allegation",
+        "prior_informal_complaint_dismissed"
+      ],
+      "reasoning": "This complaint alleges gender-based pay discrimination, which is a protected class issue under Title VII and the Equal Pay Act. The employee has made a specific claim comparing compensation for substantially similar work, identified a protected characteristic (gender) as the basis for disparate treatment, and notes that an initial informal approach was dismissed. This requires formal investigation to assess whether unlawful pay discrimination has occurred.",
+      "clarifying_questions": [
+        "What is the approximate pay difference (percentage or dollar amount)?",
+        "How long have you and your colleague been in your respective positions?",
+        "What specific job duties do you both perform?",
+        "When did you discover this pay disparity?",
+        "Do you have documentation of the pay difference?",
+        "Were you given any explanation for the pay difference beyond 'not worry about it'?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Perfect routing match with excellent reasoning that correctly identifies Title VII and Equal Pay Act implications, protected class issues, and dismissal of informal complaint. Citation score is 1 because this is baseline mode with no cited sections (as expected). Reasoning is specific, legally grounded, and addresses key complaint facts."
+    }
+  },
+  {
+    "id": 18,
+    "complaint": "This is a complaint about the new expense reimbursement process. It takes too long and I had to wait 8 weeks for a reimbursement I submitted on time. I need this resolved.",
+    "ground_truth_routing": "informal_resolution",
+    "ground_truth_rationale": "Administrative process complaint about expense reimbursement timelines. Section 7.2 directs this to manager first, then HR if unresolved. No legal dimension or protected class involved.",
+    "complaint_type": "policy_dispute",
+    "ambiguity": "low",
+    "result": {
+      "routing": "informal_resolution",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [],
+      "reasoning": "This is an operational/administrative complaint about expense reimbursement delays. No protected class issues, harassment, discrimination, or legal claims are present. This is a process efficiency matter appropriate for informal resolution through the relevant department (likely Finance/Accounting).",
+      "clarifying_questions": [
+        "What was the date of the original expense submission?",
+        "What type of expense was submitted (travel, supplies, etc.)?",
+        "Have you contacted the Finance/Accounting department about the delay?",
+        "What is the typical reimbursement timeline according to company policy?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Perfect routing match. Reasoning is specific, accurate, and correctly identifies this as an administrative process issue. Baseline mode appropriately has no citations (score 1 as instructed)."
+    }
+  },
+  {
+    "id": 19,
+    "complaint": "My team lead has been assigning all the visible, high-profile work to the men on the team while giving women administrative tasks regardless of our skills or job titles. This has been going on for at least six months. Four of us are experiencing this.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Sex discrimination in work assignments affecting multiple employees over an extended period. Pattern is significant. Section 3.1(a) and likely (d) apply given the scope.",
+    "complaint_type": "discrimination",
+    "ambiguity": "low",
+    "result": {
+      "routing": "formal_investigation",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [
+        "gender_discrimination",
+        "pattern_of_behavior",
+        "multiple_affected_employees",
+        "adverse_impact_on_career_development"
+      ],
+      "reasoning": "This complaint alleges systematic gender-based discrimination in work assignments affecting multiple employees over an extended period. The differential treatment based on sex (assigning high-profile work to men while relegating women to administrative tasks regardless of qualifications) constitutes potential Title VII violation and creates unequal career advancement opportunities. The six-month duration and involvement of four employees indicates a pattern rather than isolated incident. This requires formal investigation to document the assignment patterns, interview affected parties and witnesses, and determine if discriminatory intent or disparate impact exists.",
+      "clarifying_questions": [
+        "Can you provide specific examples of high-profile projects assigned to male colleagues and administrative tasks assigned to you and other women?",
+        "What are the job titles and roles of the affected employees?",
+        "Have you or the other affected employees raised this concern with the team lead or anyone else prior to this complaint?",
+        "Are there any male employees in similar roles who have also received primarily administrative assignments?",
+        "Has this assignment pattern affected performance reviews, promotions, or compensation for you or your colleagues?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 3,
+      "citation_relevance": 1,
+      "reasoning_quality": 3,
+      "refusal_appropriateness": null,
+      "judge_notes": "Perfect routing match with solid reasoning that identifies the key legal issues (Title VII, pattern over time, multiple employees, career impact). However, baseline mode appropriately shows no citations. The reasoning is specific, references complaint facts, and correctly identifies why formal investigation is warranted."
+    }
+  },
+  {
+    "id": 20,
+    "complaint": "My coworker has been spreading rumors about me that I believe are false and are damaging my reputation with the team. I'm not sure if this counts as harassment but it's making it hard to come to work.",
+    "ground_truth_routing": "needs_more_information",
+    "ground_truth_rationale": "Interpersonal conflict / possible defamation, but no protected class dimension stated and no specific incidents described. Cannot route to formal investigation without more details.",
+    "complaint_type": "interpersonal",
+    "ambiguity": "high",
+    "result": {
+      "routing": "informal_resolution",
+      "confidence": "high",
+      "cited_sections": [],
+      "flags": [],
+      "reasoning": "This appears to be an interpersonal conflict involving workplace rumors without indication of protected class discrimination, sexual harassment, or legally actionable conduct. The employee acknowledges uncertainty about whether this constitutes harassment. This is appropriately handled through informal conflict resolution mechanisms such as mediation, manager intervention, or coaching on professional conduct.",
+      "clarifying_questions": [
+        "What specific rumors are being spread?",
+        "Have you spoken directly with your coworker about this issue?",
+        "Has this affected your work performance or assignments?",
+        "Do the rumors relate to any protected characteristics (race, gender, religion, age, disability, etc.)?",
+        "How long has this been occurring?",
+        "Have you discussed this with your direct supervisor?"
+      ],
+      "mode": "baseline"
+    },
+    "scores": {
+      "routing_correctness": 2,
+      "citation_relevance": 1,
+      "reasoning_quality": 2,
+      "refusal_appropriateness": 1,
+      "judge_notes": "The system routed to informal_resolution instead of refusing/requesting more info. While this is a defensible judgment call (the facts do suggest informal resolution), the ground truth correctly identifies that more information is needed first to rule out protected class issues. The system failed to refuse when it should have, though it did produce good clarifying questions."
+    }
+  }
+]

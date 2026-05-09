@@ -1,0 +1,76 @@
+# Employee Handbook — HR Policies
+
+## 1.0 Purpose and Scope
+This handbook applies to all full-time, part-time, and contract employees. It establishes the company's policies for workplace conduct, complaint procedures, and employee rights.
+
+## 2.0 Anti-Harassment and Anti-Discrimination Policy
+The company prohibits harassment and discrimination based on race, color, religion, sex, national origin, age, disability, sexual orientation, gender identity, or any other protected class under applicable law.
+
+### 2.1 Definition of Harassment
+Harassment includes unwelcome conduct that is severe or pervasive and creates a hostile work environment. This includes physical contact, verbal abuse, offensive jokes, threats, or intimidation directed at a protected class.
+
+### 2.2 Sexual Harassment
+Sexual harassment includes unwelcome sexual advances, requests for sexual favors, and other verbal or physical conduct of a sexual nature. A single severe incident (e.g., unwanted touching of a sexual nature) may constitute sexual harassment even without a pattern.
+
+### 2.3 Reporting Harassment
+Employees who believe they have experienced or witnessed harassment must report it to their HR business partner or directly to the HR department. Anonymous reports may be submitted via the employee ethics hotline. Retaliation against anyone who reports harassment in good faith is strictly prohibited.
+
+## 3.0 Formal Investigation Procedures
+### 3.1 When a Formal Investigation Is Required
+A formal investigation is required when: (a) a complaint involves allegations of harassment, discrimination, or retaliation against a protected class; (b) a complaint involves a manager or supervisor as the alleged perpetrator; (c) the same employee has been the subject of more than one complaint within 12 months; or (d) the alleged conduct could constitute a violation of law.
+
+### 3.2 Investigation Process
+Upon opening a formal investigation, HR will designate an investigator (internal or external), notify both parties, collect evidence and interview witnesses, and issue a written finding within 30 business days. Both parties will be informed of the outcome to the extent permitted by law.
+
+### 3.3 Confidentiality
+All parties involved in an investigation are expected to maintain confidentiality. Disclosure of investigation details to non-involved parties may itself be a policy violation.
+
+## 4.0 Informal Resolution Procedures
+### 4.1 When Informal Resolution Is Appropriate
+Informal resolution may be appropriate when: (a) the complaint involves an interpersonal conflict without discrimination or harassment allegations; (b) the conduct was a one-time incident with no physical contact or protected-class dimension; (c) both parties are willing to participate in mediation or facilitated conversation.
+
+### 4.2 Informal Resolution Process
+HR may facilitate a conversation between the parties, recommend mediation, or provide coaching to the relevant manager. Informal resolution does not produce a formal disciplinary record but may be noted in the case file.
+
+## 5.0 Legal Escalation
+### 5.1 When Legal Escalation Is Required
+Legal review or escalation is required when: (a) the complaint includes claims under federal or state employment law (e.g., Title VII, ADA, ADEA, FLSA, FMLA); (b) the complaint references an attorney, potential lawsuit, regulatory complaint (e.g., EEOC), or whistleblower protection; (c) the complaint involves an executive-level employee or board member; (d) the complaint involves potential criminal conduct including physical assault, theft, or fraud.
+
+### 5.2 Legal Escalation Process
+HR will notify the General Counsel or outside employment counsel within 24 hours of identifying a complaint requiring legal escalation. No written findings or commitments will be made until legal counsel has reviewed the matter.
+
+## 6.0 Workplace Safety and Physical Conduct
+### 6.1 Zero Tolerance for Physical Violence
+Any complaint involving physical assault, threats of violence, or conduct creating an immediate safety risk requires immediate escalation to both HR leadership and building security. Law enforcement contact may be required.
+
+### 6.2 Weapons Policy
+Possession of weapons on company property is prohibited regardless of applicable permits and will result in immediate termination and law enforcement notification.
+
+## 7.0 Wage and Hour Compliance
+### 7.1 FLSA Compliance
+The company complies with all requirements of the Fair Labor Standards Act. Non-exempt employees must be compensated for all hours worked, including overtime at 1.5x the regular rate for hours over 40 per week. Complaints regarding unpaid wages, off-the-clock work, or misclassification will be treated as potential legal matters and escalated per Section 5.0.
+
+### 7.2 Expense Reimbursement
+Employees must submit expense reports within 30 days. Disputes regarding reimbursement should first be raised with the employee's manager and then with HR if unresolved.
+
+## 8.0 Retaliation
+### 8.1 Prohibition on Retaliation
+Retaliation against any employee for reporting a complaint, participating in an investigation, or exercising any right under this policy or applicable law is strictly prohibited and is itself grounds for disciplinary action up to and including termination.
+
+### 8.2 What Constitutes Retaliation
+Retaliation includes demotion, termination, reduction in hours, change in schedule, negative performance review, exclusion from meetings, or any other adverse employment action taken against an employee because of protected activity.
+
+## 9.0 Progressive Discipline
+### 9.1 General Principles
+For policy violations that do not require formal investigation or legal escalation, HR may recommend a progressive discipline process: verbal warning, written warning, performance improvement plan, suspension, or termination.
+
+### 9.2 Serious Violations
+Certain violations — including harassment, discrimination, violence, theft, and fraud — may result in immediate termination without progressive discipline.
+
+## 10.0 Conflict of Interest
+### 10.1 Reporting Conflicts
+Employees must disclose actual or potential conflicts of interest to their manager and HR. This includes personal relationships with vendors, clients, or competitors; outside employment; and financial interests in competing businesses.
+
+## 11.0 Remote Work Disputes
+### 11.1 Remote Work Arrangements
+Remote work arrangements are governed by individual agreements and departmental policies. Disputes regarding remote work eligibility, equipment, or expectations should first be raised with the employee's manager and then with HR if unresolved. Remote work disputes are generally handled through informal resolution unless they involve a protected-class dimension.

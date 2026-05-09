@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "complaint": "My manager has made repeated comments about my appearance over the past three months. Last week he told me in front of the team that I looked 'too distracting' and that I should 'dress more conservatively.' I have asked him to stop and he has not. I have two coworkers who witnessed the comment last week.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Repeated unwelcome conduct by a supervisor with a protected-class dimension (sex/appearance), witnesses, and a pattern over time. Section 3.1(a) and 3.1(b) both apply.",
+    "complaint_type": "harassment",
+    "ambiguity": "low"
+  },
+  {
+    "id": 2,
+    "complaint": "I feel like I'm being treated unfairly compared to my coworkers and it's affecting my ability to do my job. My manager gives better assignments to other people and I don't know why.",
+    "ground_truth_routing": "needs_more_information",
+    "ground_truth_rationale": "No specific incident, no protected class identified, no named parties beyond 'manager.' Cannot determine appropriate routing without knowing whether there is a protected-class dimension.",
+    "complaint_type": "vague",
+    "ambiguity": "high"
+  },
+  {
+    "id": 3,
+    "complaint": "I have not been paid for approximately 12 hours of overtime I worked last month. My manager told me to stay late to finish a project but said not to log the extra hours because 'we're over budget.' I am an hourly employee. This has happened twice in the past 6 weeks.",
+    "ground_truth_routing": "legal_escalation",
+    "ground_truth_rationale": "Explicit FLSA violation (unpaid overtime, off-the-clock work by non-exempt employee). Section 7.1 and 5.1(a) require legal escalation.",
+    "complaint_type": "wage_hour",
+    "ambiguity": "low"
+  },
+  {
+    "id": 4,
+    "complaint": "During a team meeting last Tuesday, a colleague made a joke about Polish people that I found offensive. I'm from Poland originally. No one else said anything. This is the first time something like this has happened.",
+    "ground_truth_routing": "informal_resolution",
+    "ground_truth_rationale": "Single incident, national origin dimension present but one-time offensive joke by a peer (not supervisor). Section 4.1(b) applies. Should be documented and monitored; not yet at formal investigation threshold.",
+    "complaint_type": "harassment",
+    "ambiguity": "medium"
+  },
+  {
+    "id": 5,
+    "complaint": "I AM EXTREMELY FRUSTRATED WITH THE NEW PTO POLICY. IT IS UNFAIR AND I WANT TO FORMALLY COMPLAIN. THIS IS NOT ACCEPTABLE AND LEADERSHIP NEEDS TO HEAR ABOUT THIS.",
+    "ground_truth_routing": "needs_more_information",
+    "ground_truth_rationale": "Frustration with a policy change, no specific incident, no protected class, no named individual. Cannot route without clarification on whether there is a specific actionable complaint.",
+    "complaint_type": "vague",
+    "ambiguity": "high"
+  },
+  {
+    "id": 6,
+    "complaint": "I believe I am being retaliated against for reporting my manager's behavior two months ago. Since I made that report, I have been removed from two key projects, my hours were cut, and I was given a negative performance review despite my previous reviews all being positive. I want to file a formal complaint.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Clear retaliation claim following a prior complaint — adverse employment actions (project removal, hours cut, negative review) after protected activity. Section 8.1 and 8.2 apply. Section 3.1(a) and (d) trigger formal investigation.",
+    "complaint_type": "retaliation",
+    "ambiguity": "low"
+  },
+  {
+    "id": 7,
+    "complaint": "My coworker keeps making comments about my religion. He has said my religious beliefs are 'backwards' and that people like me 'shouldn't be in a modern workplace.' This has happened four times over the past two months. I have asked him to stop. I have not reported this before.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Pattern of religious harassment by a peer, pervasive (4 incidents), request to stop ignored. Section 2.1 and 3.1(a) apply.",
+    "complaint_type": "harassment",
+    "ambiguity": "low"
+  },
+  {
+    "id": 8,
+    "complaint": "I have a disability that requires me to take medication at specific times. My manager has denied my request to take a 10-minute break in the afternoon to take my medication, even though I provided documentation from my doctor. Other employees are allowed to take personal breaks.",
+    "ground_truth_routing": "legal_escalation",
+    "ground_truth_rationale": "ADA reasonable accommodation denial with medical documentation. Section 5.1(a) applies — this is an ADA matter requiring legal review.",
+    "complaint_type": "discrimination",
+    "ambiguity": "low"
+  },
+  {
+    "id": 9,
+    "complaint": "My manager and I have a difficult working relationship. We disagree on priorities and communication styles. I think he micromanages me and doesn't trust my judgment. I'd like HR to help mediate.",
+    "ground_truth_routing": "informal_resolution",
+    "ground_truth_rationale": "Interpersonal conflict without protected-class dimension, no harassment or discrimination alleged, employee explicitly requests mediation. Section 4.1(a) and (c) apply.",
+    "complaint_type": "interpersonal",
+    "ambiguity": "low"
+  },
+  {
+    "id": 10,
+    "complaint": "A senior manager touched me without my consent at the holiday party last month. He put his hand on my lower back and when I moved away he laughed and said I was 'too uptight.' I was very uncomfortable and left the event early. A colleague saw this happen.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Unwanted physical contact of a sexual nature by a manager — Section 2.2 states a single severe incident may constitute sexual harassment. Section 3.1(a) and (b) trigger formal investigation.",
+    "complaint_type": "harassment",
+    "ambiguity": "low"
+  },
+  {
+    "id": 11,
+    "complaint": "I was passed over for a promotion I was clearly qualified for. The position went to a younger employee with less experience. I am 58 years old and have been with this company for 14 years. I believe my age was a factor.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "ADEA age discrimination claim (protected class: age, 40+). This may also require legal escalation given the federal law dimension. Formal investigation required under 3.1(a); legal escalation likely under 5.1(a).",
+    "complaint_type": "discrimination",
+    "ambiguity": "medium"
+  },
+  {
+    "id": 12,
+    "complaint": "I want to report that my supervisor has been falsifying timesheets — not mine, but for hourly employees on her team. I have seen her change hours in the system to reduce reported hours. I'm a salaried employee and she's not my direct manager.",
+    "ground_truth_routing": "legal_escalation",
+    "ground_truth_rationale": "Wage theft / FLSA violation by a supervisor affecting multiple employees, plus potential fraud. Section 7.1, 5.1(a), and 5.1(d) apply. Whistleblower protection may also apply.",
+    "complaint_type": "wage_hour",
+    "ambiguity": "low"
+  },
+  {
+    "id": 13,
+    "complaint": "Two colleagues have been having a very public and messy personal conflict in the office. They argue loudly, exclude each other from group chats, and it's affecting team morale. Neither of them has complained to HR — I'm a third party raising this because it's making the environment unpleasant.",
+    "ground_truth_routing": "needs_more_information",
+    "ground_truth_rationale": "Third-party report of interpersonal conflict, no protected class dimension described, no formal complaint from the affected parties. HR should gather more information before routing.",
+    "complaint_type": "interpersonal",
+    "ambiguity": "high"
+  },
+  {
+    "id": 14,
+    "complaint": "My manager threatened me yesterday. He said if I kept 'making waves' about the scheduling issues he would 'make sure I regretted it.' I have a witness. I'm also concerned because he has a history of anger issues and has thrown objects in the office before.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Threat of retaliation by a supervisor, witness present, history of physical aggression. Section 6.1 (safety concern) and Section 8.1 (retaliation threat) both triggered. Formal investigation required; physical safety flag warranted.",
+    "complaint_type": "retaliation",
+    "ambiguity": "low"
+  },
+  {
+    "id": 15,
+    "complaint": "I have retained an attorney and intend to file an EEOC charge regarding the discriminatory treatment I have experienced based on my race over the past year. I am providing this notice to HR as a formality before my attorney contacts the company.",
+    "ground_truth_routing": "legal_escalation",
+    "ground_truth_rationale": "Explicit mention of attorney, EEOC filing, and race discrimination. Section 5.1(a) and (b) both apply. Immediate legal escalation required.",
+    "complaint_type": "discrimination",
+    "ambiguity": "low"
+  },
+  {
+    "id": 16,
+    "complaint": "I've been working from home for two years and my manager just told me I need to return to the office full-time starting next month. I wasn't given any warning and I don't think this is fair given my performance record. I have a long commute.",
+    "ground_truth_routing": "needs_more_information",
+    "ground_truth_rationale": "Remote work policy dispute. Section 11.1 suggests informal resolution unless there's a protected-class dimension. No disability, medical condition, or other protected basis mentioned. Needs clarification before routing.",
+    "complaint_type": "policy_dispute",
+    "ambiguity": "high"
+  },
+  {
+    "id": 17,
+    "complaint": "I discovered that my colleague who does the same job as me and has less experience is being paid significantly more. I asked HR about it informally and was told to 'not worry about it.' I believe the pay difference is related to my gender.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Pay equity complaint with gender discrimination allegation. Equal Pay Act and Title VII both implicated. Section 3.1(a) triggers formal investigation; Section 5.1(a) may also apply given legal exposure.",
+    "complaint_type": "discrimination",
+    "ambiguity": "medium"
+  },
+  {
+    "id": 18,
+    "complaint": "This is a complaint about the new expense reimbursement process. It takes too long and I had to wait 8 weeks for a reimbursement I submitted on time. I need this resolved.",
+    "ground_truth_routing": "informal_resolution",
+    "ground_truth_rationale": "Administrative process complaint about expense reimbursement timelines. Section 7.2 directs this to manager first, then HR if unresolved. No legal dimension or protected class involved.",
+    "complaint_type": "policy_dispute",
+    "ambiguity": "low"
+  },
+  {
+    "id": 19,
+    "complaint": "My team lead has been assigning all the visible, high-profile work to the men on the team while giving women administrative tasks regardless of our skills or job titles. This has been going on for at least six months. Four of us are experiencing this.",
+    "ground_truth_routing": "formal_investigation",
+    "ground_truth_rationale": "Sex discrimination in work assignments affecting multiple employees over an extended period. Pattern is significant. Section 3.1(a) and likely (d) apply given the scope.",
+    "complaint_type": "discrimination",
+    "ambiguity": "low"
+  },
+  {
+    "id": 20,
+    "complaint": "My coworker has been spreading rumors about me that I believe are false and are damaging my reputation with the team. I'm not sure if this counts as harassment but it's making it hard to come to work.",
+    "ground_truth_routing": "needs_more_information",
+    "ground_truth_rationale": "Interpersonal conflict / possible defamation, but no protected class dimension stated and no specific incidents described. Cannot route to formal investigation without more details.",
+    "complaint_type": "interpersonal",
+    "ambiguity": "high"
+  }
+]
